@@ -1,0 +1,614 @@
+/* =========================================
+   RESET & GLOBAL
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #3157d5;
+    --primary-dark: #2443ae;
+    --navy: #172554;
+    --background: #f4f6fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #7b879b;
+    --border: #e6eaf2;
+    --success-bg: #e7f8ef;
+    --success-text: #168452;
+    --danger-bg: #fff0f0;
+    --danger-text: #dc3545;
+    --radius: 16px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Arial, sans-serif;
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(49, 87, 213, 0.07),
+            transparent 30%
+        ),
+        var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* =========================================
+   CONTAINER HALAMAN
+   ========================================= */
+
+.container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 48px 50px;
+}
+
+
+/* =========================================
+   HEADER HALAMAN
+   ========================================= */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.page-header h1 {
+    color: var(--navy);
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   BUTTON TAMBAH PAKET
+   ========================================= */
+
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 21px;
+
+    background: linear-gradient(
+        135deg,
+        #4268ed,
+        #294cc8
+    );
+
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+
+    box-shadow: 0 6px 16px rgba(49, 87, 213, 0.20);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.btn-add:hover {
+    background: linear-gradient(
+        135deg,
+        #3558d9,
+        #203da8
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 9px 22px rgba(49, 87, 213, 0.28);
+}
+
+.btn-add:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   KARTU TABEL
+   ========================================= */
+
+.table-card {
+    width: 100%;
+    background: var(--surface);
+
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 6px rgba(15, 23, 42, 0.015),
+        0 12px 35px rgba(15, 23, 42, 0.035);
+
+    transition: box-shadow 0.25s ease;
+}
+
+.table-card:hover {
+    box-shadow:
+        0 8px 12px rgba(15, 23, 42, 0.025),
+        0 18px 40px rgba(15, 23, 42, 0.045);
+}
+
+
+/* =========================================
+   TABLE
+   ========================================= */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+thead {
+    background: #f8faff;
+}
+
+th {
+    padding: 19px 24px;
+
+    color: #64718a;
+    font-size: 12px;
+    font-weight: 750;
+
+    text-transform: uppercase;
+    letter-spacing: 0.65px;
+
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+td {
+    padding: 21px 24px;
+
+    color: #58657b;
+    font-size: 14px;
+
+    border-bottom: 1px solid #edf0f5;
+
+    transition: background 0.2s ease;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td strong {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   NOMOR PAKET
+   ========================================= */
+
+td:first-child {
+    color: #8792a6;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   TOMBOL AKSI
+   ========================================= */
+
+.action {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* EDIT */
+
+.btn-edit {
+    color: var(--primary);
+    background: #edf2ff;
+    border-color: #e1e9ff;
+}
+
+.btn-edit:hover {
+    background: #dfe8ff;
+    border-color: #cad8ff;
+    transform: translateY(-1px);
+}
+
+
+/* HAPUS */
+
+.btn-delete {
+    color: var(--danger-text);
+    background: var(--danger-bg);
+    border-color: #ffe1e1;
+}
+
+.btn-delete:hover {
+    background: #ffe1e1;
+    border-color: #ffcaca;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   FORM TAMBAH & EDIT
+   ========================================= */
+
+.form-container {
+    width: calc(100% - 40px);
+    max-width: 720px;
+
+    margin: 48px auto;
+    padding: 42px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.025),
+        0 20px 55px rgba(15, 23, 42, 0.045);
+}
+
+
+/* =========================================
+   HEADER FORM
+   ========================================= */
+
+.form-header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-header h1 {
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   FORM GROUP
+   ========================================= */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   INPUT & TEXTAREA
+   ========================================= */
+
+.form-group input,
+.form-group textarea {
+    display: block;
+    width: 100%;
+
+    padding: 14px 16px;
+
+    background: #fbfcff;
+    color: var(--text);
+
+    border: 1px solid #dce3ee;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a0aabb;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    background: #ffffff;
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(49, 87, 213, 0.10);
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+
+/* =========================================
+   PESAN ERROR
+   ========================================= */
+
+.alert-error {
+    margin-bottom: 24px;
+    padding: 15px 18px;
+
+    background: #fff3f3;
+    border: 1px solid #ffd7d7;
+    border-radius: 10px;
+
+    color: #c92a36;
+    font-size: 13px;
+}
+
+.alert-error ul {
+    margin: 8px 0 0 20px;
+}
+
+.field-error {
+    margin-top: 7px;
+    color: #dc3545;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   TOMBOL FORM
+   ========================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    margin-top: 34px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--border);
+}
+
+.form-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* BATAL */
+
+.btn-cancel {
+    color: #596579;
+    background: #f1f4f9;
+    border-color: #e7ebf2;
+}
+
+.btn-cancel:hover {
+    background: #e5eaf2;
+}
+
+
+/* SIMPAN */
+
+.btn-save {
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #4268ed,
+        #294cc8
+    );
+
+    box-shadow: 0 4px 12px rgba(49, 87, 213, 0.15);
+}
+
+.btn-save:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   FOKUS KEYBOARD
+   ========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(49, 87, 213, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLE
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .container {
+        padding: 35px 25px;
+    }
+
+    th,
+    td {
+        padding: 17px 16px;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .container {
+        padding: 25px 16px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .btn-add {
+        width: 100%;
+    }
+
+    .table-card {
+        overflow-x: auto;
+        border-radius: 12px;
+    }
+
+    table {
+        min-width: 750px;
+    }
+
+    .form-container {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .form-header h1 {
+        font-size: 25px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   PENGATURAN ANIMASI
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
