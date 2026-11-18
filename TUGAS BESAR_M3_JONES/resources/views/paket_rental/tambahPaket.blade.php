@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Tambah Paket Rental</title>
+    <title>Tambah Paket Rental - Rental Mobil</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
-
 <body>
 
-<div class="form-container">
+<main class="form-container">
 
     <div class="form-header">
-        <h1>Tambah Paket Rental</h1>
-        <p>Tambahkan paket rental baru</p>
+        <div>
+            <h1>Tambah Paket Rental</h1>
+            <p>Tambahkan paket rental baru ke sistem rental mobil.</p>
+        </div>
     </div>
 
     @if ($errors->any())
-        <div class="alert-error">
+        <div class="alert alert-error">
+            <strong>Data belum valid.</strong>
             <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -29,73 +30,67 @@
     @endif
 
     <form action="{{ route('paket-rental.store') }}" method="POST">
-
         @csrf
 
         <div class="form-group">
             <label for="nama_paket">Nama Paket</label>
-
             <input
                 type="text"
                 id="nama_paket"
                 name="nama_paket"
                 value="{{ old('nama_paket') }}"
-                placeholder="Contoh: Paket Harian"
+                placeholder="Contoh: Lepas Kunci"
+                maxlength="255"
+                required
             >
-
             @error('nama_paket')
-                <div class="field-error">{{ $message }}</div>
+                <small class="field-error">{{ $message }}</small>
             @enderror
         </div>
 
         <div class="form-group">
             <label for="durasi_sewa">Durasi Sewa</label>
-
             <input
                 type="number"
                 id="durasi_sewa"
                 name="durasi_sewa"
                 value="{{ old('durasi_sewa') }}"
-                placeholder="Contoh: 3"
+                placeholder="Contoh: 1"
                 min="1"
+                required
             >
-
             @error('durasi_sewa')
-                <div class="field-error">{{ $message }}</div>
+                <small class="field-error">{{ $message }}</small>
             @enderror
         </div>
 
         <div class="form-group">
             <label for="ketentuan">Ketentuan</label>
-
             <textarea
                 id="ketentuan"
                 name="ketentuan"
-                rows="5"
-                placeholder="Masukkan ketentuan paket..."
+                rows="4"
+                placeholder="Masukkan ketentuan paket rental..."
+                required
             >{{ old('ketentuan') }}</textarea>
-
             @error('ketentuan')
-                <div class="field-error">{{ $message }}</div>
+                <small class="field-error">{{ $message }}</small>
             @enderror
         </div>
 
         <div class="form-actions">
-
             <a href="{{ route('paket-rental.index') }}" class="form-btn btn-cancel">
                 Batal
             </a>
 
             <button type="submit" class="form-btn btn-save">
-                Simpan
+                Simpan Paket
             </button>
-
         </div>
 
     </form>
 
-</div>
+</main>
 
 </body>
 </html>
-```
